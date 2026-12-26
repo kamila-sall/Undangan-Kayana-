@@ -1,0 +1,322 @@
+/* Desktop (lebar >=900px dan tinggi >=560px): koordinat mengikuti kanvas Figma 1440px; --u = 1px desain.
+   HP/tablet (layar lain): elemen yang sama disusun ke bawah. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--u:calc(100vw / 1440);--nav:118px;--gold:#e5a93b;--ivory:#faf6f0}
+html{background:#1e120b}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ivory);overflow-x:hidden}
+body.locked{overflow:hidden;height:100dvh}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+ol{list-style:none}
+em{font-style:italic}
+.ic{width:1em;height:1em;flex:none}
+h1,h2,h3{font-weight:700}
+h1,#acara h2,#rundown h2,#closing h2,.family,.venue h3,time,.brand{font-family:'Cinzel',serif}
+.gold{background:linear-gradient(135deg,#f7d47a 0%,#e5a93b 45%,#fff1c9 60%,#c6923a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.madinah{background:url(assets/bg-madinah.jpg) center/cover}
+.frame{position:absolute;inset:calc(24*var(--u));border:1px solid rgba(216,188,138,.3);pointer-events:none}
+.slide,#closing,.closing-main{position:relative}
+.canvas{position:relative}
+
+#cover{position:fixed;inset:0;z-index:30;overflow-y:auto;transition:transform 1s cubic-bezier(.77,0,.175,1),visibility 1s}
+#cover.away{transform:translateY(-102%);visibility:hidden}
+.kicker{display:flex;justify-content:center;align-items:center;color:var(--gold);font-weight:600;letter-spacing:.3em}
+.kicker::before,.kicker::after{content:'';height:1px;width:calc(80*var(--u));background:linear-gradient(90deg,transparent,var(--gold))}
+.kicker::after{transform:scaleX(-1)}
+.kicker span{margin:0 1.2em;white-space:nowrap}
+h1 span{display:block;width:fit-content;margin-inline:auto}
+.lead{font-family:'Cormorant Garamond',serif;font-style:italic}
+.guest{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(216,188,138,.16));border:1px solid rgba(245,222,179,.75);box-shadow:0 8px 25px rgba(0,0,0,.16),inset 0 1px 8px rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.guest small{color:var(--gold);letter-spacing:.2em}
+.guest strong{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.03em;max-width:100%;overflow-wrap:anywhere}
+.open,.wa{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e5a93b,#f3c35a 55%,#c88d2d);font-weight:700;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.open{color:#6b3410;border-radius:99px}
+.wa{color:#1e120b}
+.hashtag{letter-spacing:.22em;color:#e9d6b5}
+
+#muqaddimah{background:#cf9b38 url(assets/bg-kaaba.jpg) left top/cover}
+.eyebrow{display:flex;align-items:center;color:#4a3015;font-weight:700;letter-spacing:.22em}
+.eyebrow::before{content:'';height:1px;background:currentColor;flex:none}
+.bismillah{font-family:'Amiri',serif;color:#3e271a;text-shadow:0 2px 4px rgba(0,0,0,.25)}
+#muqaddimah h2{font-family:'Cormorant Garamond',serif;text-shadow:0 2px 5px rgba(0,0,0,.25)}
+.p1,.p2{text-shadow:0 1px 3px rgba(0,0,0,.2)}
+blockquote{border-block:1px solid #2a1910;color:#3e271a}
+blockquote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500}
+cite{display:block;font-style:normal;font-weight:700;letter-spacing:.2em}
+.regards{color:#5c3d1c;letter-spacing:.2em}
+.family{color:#2a1910}
+.mentor{width:fit-content;border-radius:99px;background:rgba(243,195,90,.35);border:1px solid rgba(255,225,160,.55);color:#3e271a;font-weight:700}
+
+#acara{background:#1e120b url(assets/bg-acara.jpg) center/cover}
+#acara h2 span{display:block;width:fit-content}
+.info{display:flex;flex-direction:column;justify-content:center;background:rgba(229,169,59,.48);border:1px solid #f1d9a8}
+.info small{color:#f0d294;letter-spacing:.22em}
+.info strong{font-weight:600}
+.info strong span{font-weight:400}
+.info em,.info i{font-style:italic;color:#e3d3b5}
+.info i{font-style:normal}
+.notes{font-weight:600;font-style:italic}
+.venue{background:rgba(229,169,59,.55);border:1px solid rgba(240,210,148,.35);overflow:hidden}
+.venue header{background:url(assets/venue.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.venue header small{background:#c9933a;border-radius:99px;letter-spacing:.08em}
+.map{display:block;border:1px solid #6b4b2e;background:#ddd}
+.gmaps,.copy{display:flex;align-items:center;justify-content:center;gap:.6em}
+.gmaps{color:#f3c35a;font-weight:700;background:rgba(62,39,10,.55);box-shadow:inset 0 1px 0 rgba(255,235,190,.6),0 6px 14px rgba(0,0,0,.18)}
+.copy{border:1px solid rgba(240,214,181,.6)}
+
+#rundown{background:#1e120b url(assets/bg-rundown.jpg) center top/cover}
+#rundown h2,.sub{text-align:center}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic}
+#rundown li{position:relative}
+#rundown li::before{content:'';position:absolute;border-radius:50%;background:var(--gold);border:1px solid var(--ivory)}
+#rundown ol{position:relative}
+#rundown ol::before{content:'';position:absolute;top:0;bottom:0;width:1px;background:var(--gold)}
+time{display:block;width:fit-content;background:#e2a63c;color:#fff6e0;font-weight:700}
+#rundown h3{font-family:'Cormorant Garamond',serif}
+#rundown li p{color:#e8dcc8}
+
+#closing h2{text-align:center}
+#closing h2>.see{display:block}
+.see{font-variant:normal}
+.big{display:flex;align-items:center;justify-content:center}
+.big::before,.big::after{content:'';height:2px;background:linear-gradient(90deg,#c99a45,rgba(201,154,69,.2))}
+.big::after{transform:scaleX(-1)}
+.phone{display:flex;align-items:center;justify-content:center;gap:.5em}
+.phone .ic{color:var(--gold)}
+footer{background:#7a571d;border-top:1px solid #8c682b;text-align:center}
+.dua{font-family:'Amiri',serif}
+.hope{font-family:'Cormorant Garamond',serif;font-style:italic}
+.brand{display:flex;justify-content:center;align-items:center;color:#f0ad2e;font-weight:700;letter-spacing:.2em}
+.brand::before,.brand::after{content:'';height:2px;background:#916a26}
+.copyr{color:#c3a46f}
+
+/* Tombol musik */
+#sound{position:fixed;z-index:20;top:max(16px,env(safe-area-inset-top));right:18px;width:44px;height:44px;border-radius:50%;background:#2e1c10;border:1px solid rgba(216,188,138,.4);color:var(--gold);display:grid;place-items:center}
+#sound .off,#sound.muted .on{display:none}
+#sound.muted .off{display:block}
+#sound span .ic{display:block}
+
+/* Navigasi bawah, sesuai navigasi.png (362 x 88) */
+/* bayangan lembut agar tombol tetap terbaca saat konten lewat di belakangnya */
+body:not(.locked)::after{content:'';position:fixed;z-index:24;inset:auto 0 0;height:calc(108px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(30,18,11,.6) 45%,rgba(30,18,11,.88));pointer-events:none}
+#nav{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(334px,calc(100% - 28px))}
+.row{display:flex;justify-content:space-between;gap:40px}
+.row button{flex:1;max-width:147px;height:37px;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;font-size:12px;font-weight:500;box-shadow:0 4px 12px rgba(197,152,70,.25)}
+.row button::after{content:'';position:absolute;inset:-5px 0}
+.row svg{width:17px;height:8px;fill:none;stroke:currentColor;stroke-width:1.3}
+#prev{background:#fff;border:1px solid #c59846;color:#b98b37}
+#next{background:linear-gradient(100deg,#e2a93f,#d9b77a);border:1px solid #c59846;color:#fff}
+#next:disabled{filter:saturate(.45) brightness(.85);cursor:default}
+.dots{display:flex;justify-content:center;margin-top:18px}
+.dots button{height:28px;margin:-10px 0;padding:0 4px;display:flex;align-items:center}
+.dots button::before{content:'';width:8px;height:8px;border-radius:9px;background:#d9d9d9;transition:width .25s,background .25s}
+.dots button.done::before{width:37px;height:9px;background:#c59846}
+
+#toast{position:fixed;z-index:40;left:50%;top:18px;transform:translate(-50%,-150%);visibility:hidden;background:#2a1910;border:1px solid var(--gold);border-radius:99px;padding:10px 20px;font-size:14px;white-space:nowrap;transition:.3s}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== DESKTOP: posisi persis Figma ===== */
+@media(min-width:900px) and (min-height:560px){
+ .slide{min-height:100vh;background-position:left top!important}
+ .canvas{width:calc(1440*var(--u));margin-inline:auto}
+ .canvas>:not(#_){position:absolute}
+ .logo{width:calc(76*var(--u));left:calc(62*var(--u));top:calc(58*var(--u))}
+
+ /* cover & closing: muat dalam satu layar */
+ #cover,.closing-main{--u:min(calc(100vw / 1440),calc(100vh / 900))}
+ #cover{display:grid;place-items:center;overflow:hidden}
+ #cover .canvas,.closing-main .canvas{height:calc(900*var(--u))}
+ .closing-main .canvas{top:0}
+ .closing-main .canvas>.logo,#cover .logo{left:calc(682*var(--u));top:calc(50*var(--u))}
+ .kicker{left:0;right:0;top:calc(180*var(--u));font-size:calc(12*var(--u))}
+ h1{left:0;right:0;top:calc(246*var(--u));font-size:calc(72*var(--u));line-height:1;letter-spacing:.05em;text-align:center;text-shadow:none}
+ h1 span:first-child{text-shadow:0 4px 6px rgba(0,0,0,.35)}
+ h1 .gold{filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+ .lead{left:0;right:0;top:calc(520*var(--u));text-align:center;font-size:calc(24*var(--u))}
+ .guest{left:calc(501*var(--u));top:calc(606*var(--u));width:calc(437*var(--u));height:calc(84*var(--u));border-radius:calc(24*var(--u))}
+ .guest small{font-size:calc(11*var(--u))}
+ .guest strong{font-size:calc(24*var(--u));line-height:1.4}
+ .open{left:calc(598*var(--u));top:calc(760*var(--u));width:calc(244*var(--u));height:calc(56*var(--u));gap:calc(12*var(--u));font-size:calc(16*var(--u));letter-spacing:.02em}
+ .hashtag{left:0;right:0;top:calc(845*var(--u));text-align:center;font-size:calc(11*var(--u))}
+
+ #muqaddimah .canvas{height:calc(881*var(--u))}
+ #muqaddimah .canvas>*{left:calc(657*var(--u));white-space:nowrap}
+ .eyebrow{top:calc(63*var(--u));font-size:calc(13*var(--u));gap:calc(12*var(--u))}
+ .eyebrow::before{width:calc(40*var(--u))}
+ .bismillah{top:calc(90*var(--u));font-size:calc(36*var(--u));line-height:2.2}
+ #muqaddimah h2{top:calc(192*var(--u));font-size:calc(36*var(--u));line-height:1.2}
+ .p1,.p2{font-size:calc(18*var(--u));line-height:calc(28*var(--u))}
+ .p1{top:calc(256*var(--u))}
+ .p2{top:calc(412*var(--u))}
+ blockquote{top:calc(547*var(--u));width:calc(599*var(--u));height:calc(112*var(--u));padding:calc(29*var(--u)) calc(26*var(--u)) 0}
+ blockquote p{font-size:calc(24*var(--u));line-height:calc(32*var(--u))}
+ cite{font-size:calc(12*var(--u));margin-top:calc(5*var(--u))}
+ .regards{top:calc(690*var(--u));font-size:calc(12*var(--u))}
+ .family{top:calc(709*var(--u));font-size:calc(19*var(--u))}
+ .mentor{top:calc(752*var(--u));font-size:calc(12*var(--u));padding:0 calc(15*var(--u));line-height:calc(30*var(--u))}
+
+ #acara .canvas{height:calc(828*var(--u))}
+ #acara h2{left:calc(90*var(--u));top:calc(178*var(--u));font-size:calc(72*var(--u));line-height:calc(70*var(--u));white-space:nowrap}
+ .info{left:calc(84*var(--u));width:calc(664*var(--u));height:calc(99*var(--u));border-radius:calc(32*var(--u));padding:0 calc(31*var(--u))}
+ .i1{top:calc(342*var(--u))}.i2{top:calc(474*var(--u))}.i3{top:calc(607*var(--u))}
+ .info small{font-size:calc(12*var(--u));margin-bottom:calc(6*var(--u))}
+ .info strong{font-size:calc(18*var(--u))}
+ .i3 strong{font-size:calc(16*var(--u))}
+ .info em,.info i{font-size:calc(12*var(--u))}
+ .notes{left:calc(115*var(--u));top:calc(727*var(--u));font-size:calc(16*var(--u));line-height:calc(24*var(--u));white-space:nowrap}
+ .venue{left:calc(828*var(--u));top:calc(116*var(--u));width:calc(512*var(--u));height:calc(644*var(--u));border-radius:calc(24*var(--u))}
+ .venue>*{position:absolute;left:calc(42*var(--u))}
+ .venue header{left:0;top:0;width:100%;height:calc(255*var(--u));padding:0 calc(26*var(--u)) calc(18*var(--u))}
+ .venue header small{font-size:calc(11*var(--u));padding:calc(3*var(--u)) calc(13*var(--u))}
+ .venue h3{font-size:calc(24*var(--u));margin-top:calc(8*var(--u))}
+ .address{top:calc(297*var(--u));font-size:calc(16*var(--u));line-height:calc(26*var(--u))}
+ .map{top:calc(368*var(--u));width:calc(430*var(--u));height:calc(160*var(--u));border-radius:calc(14*var(--u))}
+ .gmaps,.copy{top:calc(552*var(--u));height:calc(50*var(--u));border-radius:calc(13*var(--u));font-size:calc(14*var(--u))}
+ .gmaps{width:calc(274*var(--u))}
+ .venue>.copy{left:calc(328*var(--u));width:calc(144*var(--u))}
+
+ #rundown .canvas{height:calc(1065*var(--u))}
+ #rundown h2{left:calc(43*var(--u));right:0;top:calc(122*var(--u));font-size:calc(64*var(--u));line-height:1.25;white-space:nowrap}
+ .sub{left:calc(43*var(--u));right:0;top:calc(203*var(--u));font-size:calc(20*var(--u))}
+ #rundown ol{left:calc(427*var(--u));top:calc(305*var(--u));height:calc(604*var(--u))}
+ #rundown li{height:calc(125*var(--u));padding:calc(5*var(--u)) 0 0 calc(35*var(--u));white-space:nowrap}
+ #rundown li::before{width:calc(14*var(--u));height:calc(14*var(--u));left:calc(-7*var(--u));top:calc(11*var(--u))}
+ time{width:calc(169*var(--u));height:calc(26*var(--u));line-height:calc(25*var(--u));border-radius:calc(12*var(--u));padding-left:calc(12*var(--u));font-size:calc(16*var(--u))}
+ #rundown h3{font-size:calc(30*var(--u));line-height:calc(38*var(--u));margin-top:calc(11*var(--u))}
+ #rundown li p{font-size:calc(18*var(--u));line-height:calc(27*var(--u))}
+
+ .closing-main{min-height:calc(900*var(--u))}
+ #closing h2{left:0;right:0;top:calc(331*var(--u))}
+ .see{font-size:calc(64*var(--u));line-height:calc(68*var(--u))}
+ .big{font-size:calc(96*var(--u));line-height:calc(108*var(--u));gap:calc(12*var(--u))}
+ .big::before,.big::after{width:calc(200*var(--u))}
+ .ask{left:calc(256*var(--u));top:calc(687*var(--u));font-size:calc(18*var(--u));line-height:calc(28*var(--u));white-space:nowrap;color:#f1e3c8}
+ .wa{left:calc(720*var(--u));top:calc(682*var(--u));width:calc(524*var(--u));height:calc(60*var(--u));border-radius:calc(12*var(--u));font-size:calc(20*var(--u));gap:calc(26*var(--u))}
+ .phone{left:calc(720*var(--u));width:calc(524*var(--u));top:calc(765*var(--u));font-size:calc(20*var(--u))}
+
+ /* footer: ruang bawah ekstra agar navigasi tidak menutupi teks */
+ footer{padding:calc(52*var(--u)) 20px max(calc(70*var(--u)),var(--nav))}
+ .dua{font-size:calc(30*var(--u));line-height:calc(56*var(--u))}
+ .hope{font-size:calc(24*var(--u));margin-top:calc(6*var(--u))}
+ .brand{font-size:calc(14*var(--u));gap:calc(14*var(--u));margin-top:calc(23*var(--u))}
+ .brand::before,.brand::after{width:calc(48*var(--u))}
+ .copyr{font-size:calc(12*var(--u));margin-top:calc(23*var(--u))}
+}
+
+/* ===== HP & TABLET ===== */
+@media(max-width:899px), (max-height:559px){
+ br{display:none}
+ .frame{inset:12px}
+ .logo{width:66px;display:block;margin:0 auto 24px}
+ .canvas{max-width:600px;margin-inline:auto;text-align:center}
+ .slide .canvas{padding:32px 22px var(--nav)}
+ #cover .canvas{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 24px}
+ .kicker{font-size:10px}
+ .kicker::before,.kicker::after{width:34px}
+ h1{font-size:clamp(36px,12.5vw,64px);line-height:1.06;letter-spacing:.05em;margin-top:22px;text-shadow:0 3px 6px rgba(0,0,0,.35)}
+ h1 .gold{text-shadow:none}
+ .lead{font-size:19px;margin-top:18px}
+ .guest{width:100%;max-width:380px;border-radius:20px;padding:16px;margin-top:24px;gap:4px}
+ .guest small{font-size:9px}.guest strong{font-size:21px}
+ .open{padding:17px 34px;gap:12px;font-size:14px;margin-top:30px}
+ .hashtag{font-size:10px;margin-top:18px}
+
+ #muqaddimah{background:linear-gradient(180deg,transparent 200px,#cf9b38 330px),url(assets/bg-kaaba.jpg) left top/auto 330px no-repeat,#cf9b38}
+ #muqaddimah .canvas{padding-top:24px;text-align:left}
+ #muqaddimah
+ .eyebrow{font-size:11px;gap:10px}.eyebrow::before{width:28px}
+ .bismillah{font-size:30px;line-height:2.2;text-align:right}
+ #muqaddimah h2{font-size:27px;line-height:1.25;margin-bottom:16px}
+ .p1,.p2{font-size:15px;line-height:1.7;margin-bottom:14px}
+ blockquote{padding:18px 10px;margin:22px 0}
+ blockquote p{font-size:21px}cite{font-size:11px;margin-top:6px}
+ .regards{font-size:11px}.family{font-size:17px;margin:4px 0 14px}
+ .mentor{font-size:10.5px;padding:8px 14px}
+
+ #acara h2{font-size:clamp(27px,8.6vw,52px);line-height:1.15;margin-bottom:24px}
+ #acara h2 span{margin-inline:auto}
+ .info{border-radius:24px;padding:16px 20px;margin-bottom:14px;text-align:left;gap:4px}
+ .info small{font-size:11px}.info strong{font-size:16px}.info em,.info i{font-size:12px}
+ .notes{font-size:14px;line-height:1.6;text-align:left;padding:4px 6px}
+ .venue{border-radius:22px;margin-top:22px;padding-bottom:20px}
+ .venue header{height:210px;padding:0 20px 16px}
+ .venue header small{font-size:10px;padding:4px 12px}.venue h3{font-size:22px;margin-top:8px}
+ .address{font-size:15px;line-height:1.7;padding:18px 20px 0;text-align:left}
+ .map{width:calc(100% - 40px);height:200px;margin:14px 20px;border-radius:14px}
+ .gmaps,.copy{width:calc(100% - 40px);margin:10px 20px 0;height:48px;border-radius:13px;font-size:14px}
+
+ #rundown h2{font-size:clamp(28px,8.6vw,52px);line-height:1.2}
+ .sub{font-size:17px;margin:10px 0 30px}
+ #rundown ol{text-align:left;margin-left:7px}
+ #rundown li{padding:0 0 24px 24px}
+ #rundown li::before{width:14px;height:14px;left:-7px;top:6px}
+ time{font-size:13px;padding:4px 14px;border-radius:12px}
+ #rundown h3{font-size:22px;line-height:1.25;margin:10px 0 4px}
+ #rundown li p{font-size:14px;line-height:1.6}
+
+ .closing-main{min-height:100svh;display:flex}
+ .closing-main .canvas{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:46px 28px}
+ .see{font-size:clamp(28px,8.6vw,52px);line-height:1.2}
+ .big{font-size:clamp(40px,12.5vw,76px);gap:8px;margin-top:6px}
+ .big::before,.big::after{width:34px}
+ .ask{font-size:14px;line-height:1.75;margin:34px 0 22px;color:#f1e3c8}
+ .wa{width:100%;max-width:400px;min-height:52px;border-radius:12px;gap:12px;font-size:14px;padding:0 14px}
+ .phone{font-size:14px;margin-top:8px;min-height:44px}
+ footer{padding:40px 22px var(--nav)}
+ .dua{font-size:25px;line-height:2}
+ .hope{font-size:19px;margin-top:8px}
+ .brand{font-size:12px;gap:10px;margin-top:22px;white-space:nowrap}
+ .brand::before,.brand::after{width:24px}
+ .copyr{font-size:11px;margin-top:18px}
+}
+
+/* ===== Slideshow: halaman tidak di-scroll; pindah slide hanya lewat tombol ===== */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#main>section{position:fixed;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#main>section.active{opacity:1;visibility:visible}
+/* hanya Closing + Footer yang boleh di-scroll */
+#main>#closing{overflow-y:auto;overscroll-behavior:contain}
+.closing-main{min-height:100%}
+
+/* ===== Shadow tulisan: Opening Cover dan Closing + Footer ===== */
+#cover,#closing{--shadow:0 1px 2px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.35)}
+#cover :is(.kicker,h1 span,.lead,.guest small,.guest strong,.hashtag),
+#closing :is(.see,.ask,.phone,.dua,.hope,.brand,.copyr){text-shadow:var(--shadow)}
+/* teks emas bergradasi memakai drop-shadow agar gradasinya tidak tertutup */
+#cover h1 .gold,#closing .big .gold{text-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)) drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+
+@media(min-width:900px) and (min-height:560px){
+ /* slide 2-4 diperkecil proporsional bila layar pendek, sehingga muat tanpa scroll */
+ #muqaddimah{--h:881;--u:min(calc(100vw / 1440),calc((100vh - 120px) / 790))}
+ #acara{--h:828;--u:min(calc(100vw / 1440),calc((100vh - 120px) / 775))}
+ #rundown{--h:1065;--u:min(calc(100vw / 1440),calc((100vh - 120px) / 915))}
+ .closing-main{--u:min(calc(100vw / 1440),calc((100vh - 100px) / 800))}
+ #main>.slide .canvas{top:max(0px,calc((100vh - var(--h) * var(--u)) / 2))}
+}
+@media(max-width:899px), (max-height:559px){
+ /* di HP isi slide 2-4 lebih tinggi dari layar: digeser di dalam slide itu saja */
+ #main>.slide{overflow-y:auto;overscroll-behavior:contain}
+ #muqaddimah{background-attachment:local}
+}
+
+/* ===== Slide Acara: desain terbaru ===== */
+.info{background:rgba(213,156,58,.59);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.venue{background:rgba(225,164,60,.65);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#acara h2>span:first-child{text-shadow:6px 6px 6px rgba(0,0,0,.45)}
+#acara h2 .gold{filter:drop-shadow(6px 6px 4px rgba(0,0,0,.45))}
+.info strong,.venue h3,.notes{text-shadow:0 2px 4px rgba(0,0,0,.35)}
+
+/* ===== Logo pojok kiri atas, sama persis di Muqaddimah, Acara, Rundown =====
+   Ukurannya hanya bergantung pada ukuran layar, bukan isi slide. */
+#main .logo.corner{position:absolute;display:block;margin:0;left:var(--logo-x);top:var(--logo-y);width:var(--logo-w);height:auto;z-index:1}
+:root{--logo-x:20px;--logo-y:20px;--logo-w:60px}
+@media(max-width:899px), (max-height:559px){
+ #main>.slide .canvas{padding-top:100px}
+ #main>#muqaddimah .canvas{padding-top:290px}
+}
+@media(min-width:900px) and (min-height:560px){
+ :root{--s:min(calc(100vw / 1440),calc(100vh / 828));--logo-x:calc(62 * var(--s));--logo-y:calc(58 * var(--s));--logo-w:calc(76 * var(--s))}
+}
