@@ -1,9 +1,0 @@
-UNDANGAN MANASIK UMRAH - KAYANA
-
-Cara membuka: ekstrak seluruh isi zip, lalu buka index.html.
-Cara online : unggah seluruh isi folder (termasuk folder assets) ke hosting.
-Nama tamu   : tambahkan ?to=Nama+Tamu di belakang alamat.
-              Contoh: https://domain-anda/index.html?to=Bapak+Budi
-
-Ubah nomor WhatsApp: baris WA_ADMIN di script.js, dan teks "Admin Kayana" di index.html.
-Peta dan musik membutuhkan koneksi internet.
