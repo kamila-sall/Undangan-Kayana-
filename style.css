@@ -320,3 +320,26 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 @media(min-width:900px) and (min-height:560px){
  :root{--s:min(calc(100vw / 1440),calc(100vh / 828));--logo-x:calc(62 * var(--s));--logo-y:calc(58 * var(--s));--logo-w:calc(76 * var(--s))}
 }
+
+/* ===== Penyesuaian mengikuti desain Opening Cover, Muqaddimah, Acara terbaru ===== */
+.venue header p{font-size:12px;font-weight:300;margin-top:2px;color:#f3e8d4;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+#cover h1 span:first-child{color:#fff}
+#cover h1 span:first-child{text-shadow:0 4px 5px rgba(0,0,0,.45)}
+#cover h1 .gold{filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}
+.guest{border-color:rgba(255,236,200,.55);box-shadow:0 8px 25px rgba(0,0,0,.16),inset 0 0 10px 1px rgba(255,236,200,.75)}
+.kicker{letter-spacing:.355em}
+@media(min-width:900px) and (min-height:560px){
+ .kicker{top:calc(182*var(--u))}
+ h1{top:calc(252*var(--u))}
+ #cover h1 .gold{position:relative;left:calc(5*var(--u))}
+ .guest strong{margin-top:calc(5*var(--u))}
+ .hashtag{top:calc(847*var(--u))}
+ .venue header p{font-size:calc(12*var(--u))}
+ .venue header{padding-bottom:calc(14*var(--u))}
+}
+/* Muqaddimah: bayangan & ketebalan teks seperti desain terbaru */
+.eyebrow,cite,blockquote p{text-shadow:0 3px 4px rgba(0,0,0,.28)}
+.bismillah,#muqaddimah h2{text-shadow:0 4px 5px rgba(0,0,0,.32)}
+.p1,.p2{text-shadow:0 2px 4px rgba(0,0,0,.25)}
+.family{font-weight:700}
+@media(min-width:900px) and (min-height:560px){.mentor{font-size:calc(13*var(--u))!important}}

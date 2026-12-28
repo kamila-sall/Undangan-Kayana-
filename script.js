@@ -66,7 +66,7 @@ function toast(msg) {
 }
 
 $('#copy').addEventListener('click', async () => {
-  const text = 'Hotel Santika Depok, Jl. Margonda No. 88, Kemiri Muka, Kec. Beji, Kota Depok, Jawa Barat 16423';
+  const text = 'Hotel Santika Depok (Ballroom Yudhistira Lantai 2), Jl. Margonda No. 88, Kemiri Muka, Kec. Beji, Kota Depok, Jawa Barat 16423';
   try {
     await navigator.clipboard.writeText(text);
   } catch {
