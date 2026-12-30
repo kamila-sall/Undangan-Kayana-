@@ -1,5 +1,4 @@
 // Ganti nomor admin di sini (format 62..., tanpa + atau spasi).
-// Teks nomor yang tampil ada di index.html (cari "Admin Kayana").
 const WA_ADMIN = '6281110012509';
 
 const $ = (s) => document.querySelector(s);
@@ -12,8 +11,6 @@ const q = new URLSearchParams(location.search);
 const guest = (q.get('to') || q.get('kepada') || q.get('nama') || '').trim();
 if (guest) $('#guest-name').textContent = guest;
 
-const waText = "Assalamu'alaikum, saya ingin bertanya seputar Manasik Umrah Kayana Tour & Travel.";
-document.querySelectorAll('[data-wa]').forEach((a) => a.href = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(waText)}`);
 
 // index: 0 = sampul, 1..4 = slide undangan
 function go(i) {
@@ -79,4 +76,27 @@ $('#copy').addEventListener('click', async () => {
     if (!ok) return toast('Gagal menyalin alamat.');
   }
   toast('Alamat berhasil disalin!');
+});
+
+// Konfirmasi kehadiran -> pesan WhatsApp ke admin
+$('#rsvp').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = $('#nama'), name = input.value.trim().replace(/\s+/g, ' ');
+  if (!name) {
+    input.focus();
+    return toast('Mohon isi nama lengkap jamaah.');
+  }
+  const text = [
+    "Assalamu'alaikum Admin Kayana Tour & Travel,",
+    '',
+    'Saya ingin mengonfirmasi kehadiran pada Manasik Umrah, Sabtu, 9 Januari 2027.',
+    `Nama Lengkap Jamaah: ${name}`,
+    `Konfirmasi Kehadiran: ${$('#hadir').value}`,
+    '',
+    'Terima kasih.',
+  ].join('\n');
+  const url = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(text)}`;
+  const tab = window.open(url, '_blank');
+  if (tab) tab.opener = null;
+  else location.href = url;
 });

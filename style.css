@@ -291,7 +291,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 @media(min-width:900px) and (min-height:560px){
  /* slide 2-4 diperkecil proporsional bila layar pendek, sehingga muat tanpa scroll */
  #muqaddimah{--h:881;--u:min(calc(100vw / 1440),calc((100vh - 120px) / 790))}
- #acara{--h:828;--u:min(calc(100vw / 1440),calc((100vh - 120px) / 775))}
+ #acara{--h:828;--u:min(calc(100vw / 1440),calc((100vh - 120px) / 772))}
  #rundown{--h:1065;--u:min(calc(100vw / 1440),calc((100vh - 120px) / 915))}
  .closing-main{--u:min(calc(100vw / 1440),calc((100vh - 100px) / 800))}
  #main>.slide .canvas{top:max(0px,calc((100vh - var(--h) * var(--u)) / 2))}
@@ -343,3 +343,49 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .p1,.p2{text-shadow:0 2px 4px rgba(0,0,0,.25)}
 .family{font-weight:700}
 @media(min-width:900px) and (min-height:560px){.mentor{font-size:calc(13*var(--u))!important}}
+
+/* ===== Acara: catatan berbentuk poin ===== */
+.notes ul{list-style:disc;padding-left:1.5em}
+/* ===== Closing: formulir konfirmasi kehadiran ===== */
+.narrow{display:none}
+.rsvp{
+  background:rgba(122,87,29,0.25);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(5px);
+  border:1px solid rgba(216,188,138,.35);
+  text-align:left;
+  color:#f1e3c8;
+}
+.rsvp input,.rsvp select{font:inherit;color:#faf0dc;background-color:#b1822e;border:1px solid rgba(240,214,160,.3);outline-offset:2px;width:100%}
+.rsvp input::placeholder{color:#d9bb7f;opacity:1}
+.rsvp select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1em center;background-size:.65em}
+.rsvp option{background:#7a571d;color:#fff}
+.rsvp .wa{border:0;cursor:pointer;font-family:inherit}
+@media(min-width:900px) and (min-height:560px){
+ .i2 strong,.i3 strong{line-height:1.5}
+ .notes{top:calc(727*var(--u))}
+ .notes li{padding-left:0}
+ #closing h2{top:calc(201*var(--u));left:calc(-10*var(--u))}
+ .ask{left:calc(110*var(--u));top:calc(622*var(--u))}
+ .rsvp{left:calc(540*var(--u));top:calc(516*var(--u));width:calc(786*var(--u));height:calc(284*var(--u));border-radius:calc(24*var(--u));font-size:calc(20*var(--u))}
+ .rsvp>*{position:absolute}
+ .rsvp label{top:calc(40*var(--u));line-height:calc(28*var(--u));white-space:nowrap}
+ .rsvp input,.rsvp select{top:calc(78*var(--u));width:calc(320*var(--u));height:calc(57*var(--u));border-radius:calc(12*var(--u));padding:0 calc(21*var(--u));font-size:calc(20*var(--u))}
+ .rsvp .f1,.rsvp .f2{left:calc(48*var(--u))}
+ .rsvp .f3,.rsvp .f4{left:calc(426*var(--u))}
+ .rsvp .wa{left:calc(169*var(--u));top:calc(181*var(--u));width:calc(523*var(--u));gap:calc(15*var(--u))}
+}
+@media(max-width:899px), (max-height:559px){
+ .narrow{display:inline}.wide{display:none}
+ .ask{margin:30px 0 18px}
+ .rsvp{width:100%;max-width:420px;border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;font-size:15px}
+ .rsvp label{margin-bottom:8px}
+ .rsvp input,.rsvp select{height:50px;border-radius:12px;padding:0 16px;font-size:16px;margin-bottom:18px}
+ .rsvp .wa{max-width:none;gap:10px}
+}
+/* Acara: kartu lebih rapat agar catatan tidak mepet ke navigasi */
+@media(min-width:900px) and (min-height:560px){
+ .info{height:calc(85*var(--u))}
+ .i1{top:calc(342*var(--u))}.i2{top:calc(450*var(--u))}.i3{top:calc(562*var(--u))}
+ .notes{top:calc(675*var(--u))}
+}

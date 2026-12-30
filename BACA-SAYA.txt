@@ -5,5 +5,5 @@ Cara online : unggah seluruh isi folder (termasuk folder assets) ke hosting.
 Nama tamu   : tambahkan ?to=Nama+Tamu di belakang alamat.
               Contoh: https://domain-anda/index.html?to=Bapak+Budi
 
-Ubah nomor WhatsApp: baris WA_ADMIN di script.js, dan teks "Admin Kayana" di index.html.
+Ubah nomor WhatsApp admin: baris WA_ADMIN di script.js (saat ini MASIH NOMOR CONTOH).
 Peta dan musik membutuhkan koneksi internet.
